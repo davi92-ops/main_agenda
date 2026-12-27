@@ -1,0 +1,124 @@
+#include "contato.h"
+#include "entrada.h"
+
+#include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+
+static void imprimir_contato(const Contato *c) {
+    printf("\nCodigo: %d\n", c->codigo);
+    printf("Nome: %s\n", c->nome);
+    printf("Telefone: %s\n", c->telefone);
+    printf("E-mail: %s\n", c->email);
+    printf("Aniversario: %02d/%02d\n", c->dia, c->mes);
+}
+
+static int gerar_codigo(const Contato *lista, int qtd) {
+    if (lista == NULL || qtd <= 0) {
+        return 1;
+    }
+
+    int maior = 0;
+    for (int i = 0; i < qtd; i++) {
+        if (lista[i].codigo > maior) {
+            maior = lista[i].codigo;
+        }
+    }
+    return maior + 1;
+}
+
+static int garantir_espaco(Contato **lista, int qtd, int *capacidade) {
+    if (*lista != NULL && qtd < *capacidade) {
+        return 1;
+    }
+
+    int nova_cap = (*capacidade > 0) ? (*capacidade * 2) : CAPACIDADE_INICIAL;
+    if (nova_cap <= qtd) {
+        nova_cap = qtd + CAPACIDADE_INICIAL;
+    }
+
+    Contato *tmp = realloc(*lista, (size_t)nova_cap * sizeof(Contato));
+    if (tmp == NULL) {
+        printf("Erro: falta de memoria.\n");
+        return 0;
+    }
+
+    *lista = tmp;
+    *capacidade = nova_cap;
+    return 1;
+}
+
+
+int buscar_indice_por_codigo(const Contato *lista, int qtd, int codigo) {
+    if (lista == NULL || qtd <= 0) {
+        return -1;
+    }
+
+    for (int i = 0; i < qtd; i++) {
+        if (lista[i].codigo == codigo) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int cadastrar_contato(Contato **lista, int *qtd, int *capacidade) {
+    if (lista == NULL || qtd == NULL || capacidade == NULL || *qtd < 0) {
+        return 0;
+    }
+
+    Contato novo = {0};
+
+    printf("\n--- Novo Contato ---\n");
+    if (!ler_texto("Nome: ", novo.nome, sizeof(novo.nome), 1)) return 0;
+    if (!ler_texto("Telefone: ", novo.telefone, sizeof(novo.telefone), 1)) return 0;
+    if (!ler_texto("E-mail: ", novo.email, sizeof(novo.email), 1)) return 0;
+    if (!ler_data_aniversario(&novo.dia, &novo.mes)) return 0;
+
+    novo.codigo = gerar_codigo(*lista, *qtd);
+
+    if (!garantir_espaco(lista, *qtd, capacidade)) {
+        return 0;
+    }
+
+    (*lista)[*qtd] = novo;
+    (*qtd)++;
+
+    printf("\nContato salvo com codigo %d.\n", novo.codigo);
+    return 1;
+}
+
+void listar_contatos(const Contato *lista, int qtd) {
+    if (lista == NULL || qtd <= 0) {
+        printf("\nNenhum contato cadastrado.\n");
+        return;
+    }
+
+    printf("\n--- Contatos (%d) ---\n", qtd);
+    for (int i = 0; i < qtd; i++) {
+        imprimir_contato(&lista[i]);
+    }
+}
+
+void buscar_contato_por_codigo(const Contato *lista, int qtd) {
+    if (lista == NULL || qtd <= 0) {
+        printf("\nNenhum contato cadastrado.\n");
+        return;
+    }
+
+    int codigo = 0;
+    if (!ler_inteiro_intervalo("Codigo do contato: ", 1, INT_MAX, &codigo)) {
+        return;
+    }
+
+    int idx = buscar_indice_por_codigo(lista, qtd, codigo);
+    if (idx == -1) {
+        printf("\nContato nao encontrado.\n");
+        return;
+    }
+
+    imprimir_contato(&lista[idx]);
+}
+
+
