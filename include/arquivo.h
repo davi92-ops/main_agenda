@@ -3,7 +3,7 @@
 #define SAVE_LOAD
 
 
-int salvar(const char *arquivo,const *p,int n);
+int salvar(const char *arquivo,const contatos *p,int n);
 contatos *carregar(const char *arquivo,int *qtd);
 
 
