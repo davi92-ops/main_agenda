@@ -4,6 +4,7 @@
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 
 static void imprimir_contato(const Contato *c) {
@@ -121,4 +122,48 @@ void buscar_contato_por_codigo(const Contato *lista, int qtd) {
     imprimir_contato(&lista[idx]);
 }
 
+// Parte do Leandro //
 
+int alterar_contato(Contato *lista, int qtd){
+	if (lista == NULL || qtd <= 0){
+		   printf("\nNenhum contato cadastrado.\n");
+		   return 0;
+	}
+
+	int codigo = 0;
+	if (!ler_inteiro_intervalo("Codigo do contato a alterar: ", 1, INT_MAX, &codigo)){
+		   return 0;
+	}
+
+	int idx = buscar_indice_por_codigo(lista, qtd, codigo);
+	if (idx == -1){
+		   printf("\nContato nao encontrado.\n");
+		   return 0;
+	}
+
+	imprimir_contato(&lista[idx]);
+
+// Edição de cópia. Se a entrada falhar no meio do caminho o original fica tranquilo //
+
+	Contato editado = lista[idx];
+	char nome[sizeof(editado.nome)];
+	char telefone[sizeof(editado.telefone)];
+	char email[sizeof(editado.email)];
+
+	printf("\n--- Alterar Contato (Enter mantem o valor atual) ---\n");
+	if (!ler_texto("Novo nome: ", nome, sizeof(nome), 0)) return 0;
+	if (!ler_texto("Novo telefone: ", telefone, sizeof(telefone), 000 return 0;
+	if (!ler_texto("Novo e-mail: ", email, sizeof(email), 0)) return 0;
+
+	if (nome[0] != '\0') strcpy(editado.nome, nome);
+	if (telefone[0] != '\0') strcpy(editado.telefone, telefone);
+	if (email[0] != '\0') strcpy(editado.email, email);
+
+	int mudar_data = 0;
+	if (!ler_confirmacao("Alterar aniversario? (S/N): ", &mudar_data)) return 0;
+	if (mudar_data && !ler_data_aniversario(&editado.dia, &editado.mes)) return 0;
+
+	lista[idx] = editado;
+	printf("\nContato alterado com sucesso.\n");
+	return 1;
+}
