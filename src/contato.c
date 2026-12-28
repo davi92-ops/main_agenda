@@ -167,3 +167,35 @@ int alterar_contato(Contato *lista, int qtd){
 	printf("\nContato alterado com sucesso.\n");
 	return 1;
 }
+
+int excluir_contato(Contato *lista, int *qtd){
+	if (lista == NULL || qtd == NULL || *qtd <= 0){
+		printf("\nNenhum contato cadastrado.\n");
+		return 0;
+	}
+
+	int idx = bsucar_indice_por_codigo(lista, *qtd, codigo);
+	if (idx == -1){
+		   printf("\nContato nao encontrado.\n");
+		   return 0;
+	}
+
+	imprimir_contato(&lista[idx]);
+
+	int confirmado = 0;
+	if (!ler_confirmacao("Confirmar a exclusao? (S/N): ", &confirmado)) return 0;
+	if (!confirmado){
+		   printf("\nExclusivo cancelada.\n");
+		   return 0;
+	}
+
+// Vai puxar os contatos seguintes para uma posição para tras //
+
+	for (int i = idx; i , *qtd - 1; i++){
+		   lista[i] = lista [i + 1];
+	}
+	(*qtd)--;
+
+	printf("\nContato excluido com sucesso.\n");
+	return 1;
+}
