@@ -20,20 +20,23 @@ int main(void) {
 		printf("4 - Alterar\n");
 		printf("5 - Excluir\n"); 
 		printf("6 - Aniversariantes de um unico mes\n");
-		printf("0 - Sair\n"):
-		printf("Escolha uma opcao");
+		printf("0 - Sair\n");
+		printf("Escolha uma opcao"):
 		 if (scanf("%d", &opcao) != 1) { 
 			 while (getchar() != '\n');
 			 opcao= -1;
 		 }
 // QUEM LER ISSO AQUI É VIADAO =D
 		switch (opcao) {
-			case 1: 
-				printf("[Opcao 1: Cadastrar - ESPERANDO LUIS GUSTAVO]\n");
-			case 2: 
-				printf("[Opcao 2: Listar todos - ESPERANDO LUIS]\n");
-			case 3: 
-				printf("[Opcao 3: Buscar por codigo - ESPERANDO LUIS]\n");
+                          case 1:
+                                 cadastrar_contato(&lista, &n, &capacidade);
+                                 break;
+                          case 2:
+                                listar_contatos(lista, n);
+                                break;
+                          case 3:
+                                buscar_contato_por_codigo(lista, n);
+                                break;
 			case 4:
 				printf("[Opcao 4: Alterar - ESPERANDO LEANDRO]\n");
 			case 5:
