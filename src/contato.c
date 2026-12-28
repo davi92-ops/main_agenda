@@ -199,3 +199,28 @@ int excluir_contato(Contato *lista, int *qtd){
 	printf("\nContato excluido com sucesso.\n");
 	return 1;
 }
+
+void listar_aniversariantes(const Contato *lista, int qtd){
+	   if (lista == NULL || qtd <=0){
+			 printf("\nNenhum contato cadastrado.\n");
+			 return;
+	   }
+
+	   int mes = 0;
+	   if (!ler_mes("Mes (1 - 12): ", &mes)){
+			 return;
+	   }
+
+	   printf("\n--- Aniversariantes do mes %02d ---\n", mes);
+	   int encontrados = 0;
+	   for (int i = 0; i < qtd; i++){
+			 if (lista[i].mes == mes){
+				    imprimir_contato(&lista[i]);
+				    encontrados++;
+			 }
+	   }
+
+	   if (encontrados == 0){
+			 printf("\nNenhum aniversariante neste mes.\n");
+	   }
+}
