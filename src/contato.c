@@ -152,7 +152,7 @@ int alterar_contato(Contato *lista, int qtd){
 
 	printf("\n--- Alterar Contato (Enter mantem o valor atual) ---\n");
 	if (!ler_texto("Novo nome: ", nome, sizeof(nome), 0)) return 0;
-	if (!ler_texto("Novo telefone: ", telefone, sizeof(telefone), 000 return 0;
+	if (!ler_texto("Novo telefone: ", telefone, sizeof(telefone) return 0;
 	if (!ler_texto("Novo e-mail: ", email, sizeof(email), 0)) return 0;
 
 	if (nome[0] != '\0') strcpy(editado.nome, nome);
