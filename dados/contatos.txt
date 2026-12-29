@@ -1,5 +1,5 @@
 101;Carla Dias;9896734582;dias.carla72@gmail.com;17;5
 102;Marcus Abreu;9893459021;marcusab12@gmail.com;23;9
 103;Lana Silva;9896532134;lanasilva23@gmail.com;19;1
-104;João Bernando;9896754532;jbernado21@gmail.com;21;3
+104;João Bernardo;9896754532;jbernado21@gmail.com;21;3
 105;Lara Croft;9899672345;laracro88@gmail.com;12;12
