@@ -9,15 +9,17 @@ all: $(TARGET)
 build: 
 	mkdir -p build #pra criar o build, pq como ele ta dentro do .gitignore o git nao recebe ele, entao tem que criar antes de compilar
 
-$(OBJS): $(SRCS)   #CRIANDO OS ARQ OBJETOS 
-	$(CC) $(CFLAGS) -c $(SRCS)
+build/%.o: src/%.c | build   #CRIANDO OS ARQ OBJETOS 
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(TARGET): $(OBJS)	#CRIANDO O EXECUTAVEL "agenda"
 	@echo "Ta compilando o programa =D"
 	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS)
 
+run: $(TARGET)
+	./$(TARGET)
 clean: 
-	rm -f $(TARGET) $(OBJS)
+	rm -rf build $(TARGET)
 
 .PHONY: all run clean
 
