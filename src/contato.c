@@ -64,33 +64,33 @@ int buscar_indice_por_codigo(const Contato *lista, int qtd, int codigo) {
     return -1;
 }
 
-int cadastrar_contato(Contato **lista, int *qtd, int *capacidade) {
+void cadastrar(Contato **lista, int *qtd, int *capacidade) {
     if (lista == NULL || qtd == NULL || capacidade == NULL || *qtd < 0) {
-        return 0;
+        return;
     }
 
     Contato novo = {0};
 
     printf("\n--- Novo Contato ---\n");
-    if (!ler_texto("Nome: ", novo.nome, sizeof(novo.nome), 1)) return 0;
-    if (!ler_texto("Telefone: ", novo.telefone, sizeof(novo.telefone), 1)) return 0;
-    if (!ler_texto("E-mail: ", novo.email, sizeof(novo.email), 1)) return 0;
-    if (!ler_data_aniversario(&novo.dia, &novo.mes)) return 0;
+    if (!ler_texto("Nome: ", novo.nome, sizeof(novo.nome), 1)) return;
+    if (!ler_texto("Telefone: ", novo.telefone, sizeof(novo.telefone), 1)) return;
+    if (!ler_texto("E-mail: ", novo.email, sizeof(novo.email), 1)) return;
+    if (!ler_data_aniversario(&novo.dia, &novo.mes)) return;
 
     novo.codigo = gerar_codigo(*lista, *qtd);
 
     if (!garantir_espaco(lista, *qtd, capacidade)) {
-        return 0;
+        return;
     }
 
     (*lista)[*qtd] = novo;
     (*qtd)++;
 
     printf("\nContato salvo com codigo %d.\n", novo.codigo);
-    return 1;
+    return;
 }
 
-void listar_contatos(const Contato *lista, int qtd) {
+void listar(const Contato *lista, int qtd) {
     if (lista == NULL || qtd <= 0) {
         printf("\nNenhum contato cadastrado.\n");
         return;
@@ -102,7 +102,7 @@ void listar_contatos(const Contato *lista, int qtd) {
     }
 }
 
-void buscar_contato_por_codigo(const Contato *lista, int qtd) {
+void buscar(const Contato *lista, int qtd) {
     if (lista == NULL || qtd <= 0) {
         printf("\nNenhum contato cadastrado.\n");
         return;
@@ -124,21 +124,21 @@ void buscar_contato_por_codigo(const Contato *lista, int qtd) {
 
 // Parte do Leandro //
 
-int alterar_contato(Contato *lista, int qtd){
+int alterar(Contato *lista, int qtd){
 	if (lista == NULL || qtd <= 0){
 		   printf("\nNenhum contato cadastrado.\n");
-		   return 0;
+		   return;
 	}
 
 	int codigo = 0;
 	if (!ler_inteiro_intervalo("Codigo do contato a alterar: ", 1, INT_MAX, &codigo)){
-		   return 0;
+		   return;
 	}
 
 	int idx = buscar_indice_por_codigo(lista, qtd, codigo);
 	if (idx == -1){
 		   printf("\nContato nao encontrado.\n");
-		   return 0;
+		   return;
 	}
 
 	imprimir_contato(&lista[idx]);
@@ -151,56 +151,57 @@ int alterar_contato(Contato *lista, int qtd){
 	char email[sizeof(editado.email)];
 
 	printf("\n--- Alterar Contato (Enter mantem o valor atual) ---\n");
-	if (!ler_texto("Novo nome: ", nome, sizeof(nome), 0)) return 0;
-	if (!ler_texto("Novo telefone: ", telefone, sizeof(telefone) return 0;
-	if (!ler_texto("Novo e-mail: ", email, sizeof(email), 0)) return 0;
+	if (!ler_texto("Novo nome: ", nome, sizeof(nome), 0)) return;
+	if (!ler_texto("Novo telefone: ", telefone, sizeof(telefone), 0)) return;
+	if (!ler_texto("Novo e-mail: ", email, sizeof(email), 0)) return;
 
 	if (nome[0] != '\0') strcpy(editado.nome, nome);
 	if (telefone[0] != '\0') strcpy(editado.telefone, telefone);
 	if (email[0] != '\0') strcpy(editado.email, email);
 
 	int mudar_data = 0;
-	if (!ler_confirmacao("Alterar aniversario? (S/N): ", &mudar_data)) return 0;
-	if (mudar_data && !ler_data_aniversario(&editado.dia, &editado.mes)) return 0;
+	if (!ler_confirmacao("Alterar aniversario? (S/N): ", &mudar_data)) return;
+	if (mudar_data && !ler_data_aniversario(&editado.dia, &editado.mes)) return;
 
 	lista[idx] = editado;
 	printf("\nContato alterado com sucesso.\n");
-	return 1;
+	return;
 }
 
-int excluir_contato(Contato *lista, int *qtd){
+void excluir(Contato *lista, int *qtd){
 	if (lista == NULL || qtd == NULL || *qtd <= 0){
 		printf("\nNenhum contato cadastrado.\n");
-		return 0;
+		return;
 	}
-
-	int idx = bsucar_indice_por_codigo(lista, *qtd, codigo);
+	int codigo = 0
+	if (!ler_inteiro_intervalo("Codigo do contato a excluir: ", 1, INT_MAX, &codigo)) return;
+	int idx = buscar_indice_por_codigo(lista, *qtd, codigo);
 	if (idx == -1){
 		   printf("\nContato nao encontrado.\n");
-		   return 0;
+		   return;
 	}
 
 	imprimir_contato(&lista[idx]);
 
 	int confirmado = 0;
-	if (!ler_confirmacao("Confirmar a exclusao? (S/N): ", &confirmado)) return 0;
+	if (!ler_confirmacao("Confirmar a exclusao? (S/N): ", &confirmado)) return;
 	if (!confirmado){
-		   printf("\nExclusivo cancelada.\n");
-		   return 0;
+		   printf("\nExclusao cancelada.\n");
+		   return;
 	}
 
 // Vai puxar os contatos seguintes para uma posição para tras //
 
-	for (int i = idx; i , *qtd - 1; i++){
+	for (int i = idx; i < *qtd - 1; i++){
 		   lista[i] = lista [i + 1];
 	}
 	(*qtd)--;
 
 	printf("\nContato excluido com sucesso.\n");
-	return 1;
+	return;
 }
 
-void listar_aniversariantes(const Contato *lista, int qtd){
+void aniversariantes(const Contato *lista, int qtd){
 	   if (lista == NULL || qtd <=0){
 			 printf("\nNenhum contato cadastrado.\n");
 			 return;
