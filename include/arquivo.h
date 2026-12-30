@@ -1,11 +1,9 @@
-#include <stdio.h>
-#include "contato.h"
-#ifndef SAVE_LOAD
-#define SAVE_LOAD
-
+#ifndef ARQUIVO_H
+#define ARQUIVO_H
+#include "contato.h" 
 
 int salvar(const char *arquivo,const Contato *p,int n);
-Contato *carregar(const char *arquivo,int *qtd);
+Contato *carregar(const char *arquivo,int *qtd, int *capacidade);
 
 
 #endif

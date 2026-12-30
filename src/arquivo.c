@@ -22,17 +22,17 @@ fclose(f);
 return 0;
 }
 
-Contato *carregar(const char *arquivo,int *qtd){
+Contato *carregar(const char *arquivo,int *qtd, int *capacidade) {
 
 *qtd = 0;
+*capacidade = 10
 FILE *t = fopen(arquivo,"r");
 if( t == NULL){
   fprintf(stderr,"Não foi possivel carregar o arquivo\n");
   return NULL;
 }
- int capacidade = CAPACIDADE_INICIAL;
 
-Contato *lista = malloc(capacidade * sizeof *lista);
+Contato *lista = malloc(*capacidade * sizeof *lista);
 
 if(lista == NULL){
 	fprintf(stderr,"Memória insuficiente\n");
@@ -43,9 +43,9 @@ if(lista == NULL){
 Contato temp;
 
 while(fscanf(t,"%d;%60[^;];%19[^;];%60[^;];%d;%d",&temp.codigo,temp.nome,temp.telefone,temp.email,&temp.dia,&temp.mes) == 6){
-  if(*qtd == capacidade){
-     capacidade = capacidade * 2; 
-     Contato *aux = realloc(lista, capacidade * sizeof *lista); 
+  if(*qtd == *capacidade){
+     *capacidade = *capacidade * 2; 
+     Contato *aux = realloc(lista, *capacidade * sizeof *lista); 
 if( aux == NULL){
 fprintf(stderr,"Memoria insuficiente\n");
 free(lista);
