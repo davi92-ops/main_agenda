@@ -25,7 +25,7 @@ return 0;
 Contato *carregar(const char *arquivo,int *qtd, int *capacidade) {
 
 *qtd = 0;
-*capacidade = 10
+*capacidade = 10;
 FILE *t = fopen(arquivo,"r");
 if( t == NULL){
   fprintf(stderr,"Não foi possivel carregar o arquivo\n");
