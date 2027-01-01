@@ -1,11 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "contato.h"
+#include "arquivo.h"
 
 int main(void) {
     int n = 0;
     int capacidade = CAPACIDADE_INICIAL;
-    Contato *lista = malloc((size_t)capacidade * sizeof(Contato));
+    Contato *lista = carregar("dados/contatos.txt",&n,&capacidade);
 
     if (lista == NULL) {
         fprintf(stderr, "Erro ao alocar memoria.\n");
@@ -38,22 +39,22 @@ int main(void) {
 
         switch (opcao) {
             case 1:
-                cadastrar_contato(&lista, &n, &capacidade);
+                cadastrar(&lista, &n, &capacidade);
                 break;
             case 2:
-                listar_contatos(lista, n);
+                listar(lista, n);
                 break;
             case 3:
-                buscar_contato_por_codigo(lista, n);
+                buscar(lista, n);
                 break;
             case 4:
-                printf("[Opcao 4: Alterar - ESPERANDO LEANDRO]\n");
+                alterar(Contato *lista,int n);
                 break;
             case 5:
-                printf("[Opcao 5: Excluir - ESPERANDO LEANDRO]\n");
+                void excluir(Contato *lista,int *n);
                 break;
             case 6:
-                printf("[Opcao 6: Aniversariantes - ESPERANDO POR LEANDRO]\n");
+                void aniversariantes(const Contato *lista,int n);
                 break;
             case 0:
                 printf("Sistema desligando...\n");
@@ -63,6 +64,12 @@ int main(void) {
                 break;
         }
     } while (opcao != 0);
+
+if (salvar("dados/contatos.txt",lista,n) != 0){
+    
+       fprintf(stderr,"Não foi possível salvar o contato\n");
+	return 1;
+}
 
     free(lista);
     return 0;
