@@ -51,7 +51,7 @@ int main(void) {
                 alterar(lista,n);
                 break;
             case 5:
-                excluir(lista,n);
+                excluir(lista,&n);
                 break;
             case 6:
                 aniversariantes(lista,n);
