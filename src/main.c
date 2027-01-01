@@ -48,13 +48,13 @@ int main(void) {
                 buscar(lista, n);
                 break;
             case 4:
-                alterar(Contato *lista,int n);
+                alterar(lista,n);
                 break;
             case 5:
-                void excluir(Contato *lista,int *n);
+                excluir(lista,n);
                 break;
             case 6:
-                void aniversariantes(const Contato *lista,int n);
+                aniversariantes(lista,n);
                 break;
             case 0:
                 printf("Sistema desligando...\n");
