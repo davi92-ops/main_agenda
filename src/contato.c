@@ -173,7 +173,7 @@ void excluir(Contato *lista, int *qtd){
 		printf("\nNenhum contato cadastrado.\n");
 		return;
 	}
-	int codigo = 0
+	int codigo = 0;
 	if (!ler_inteiro_intervalo("Codigo do contato a excluir: ", 1, INT_MAX, &codigo)) return;
 	int idx = buscar_indice_por_codigo(lista, *qtd, codigo);
 	if (idx == -1){
