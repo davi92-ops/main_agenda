@@ -124,7 +124,7 @@ void buscar(const Contato *lista, int qtd) {
 
 // Parte do Leandro //
 
-void alterar(Contato *lista, int n){
+void alterar(Contato *lista, int qtd){
 	if (lista == NULL || qtd <= 0){
 		   printf("\nNenhum contato cadastrado.\n");
 		   return;
